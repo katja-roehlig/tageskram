@@ -78,6 +78,7 @@
   justify-content: end;
   color: var(--bg-main);
   gap: 0.8rem;
+  color: var(--text-p-60);
 }
 
 .buttonInc,

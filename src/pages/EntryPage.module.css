@@ -92,7 +92,6 @@
 }
 
 .moodButton {
-  background: var(--bg-surface-1);
   border: 1px solid color-mix(in srgb, var(--mood) 40%, var(--bg-surface-1));
   background: color-mix(in srgb, var(--mood) 16%, white);
   border-radius: 10px;
