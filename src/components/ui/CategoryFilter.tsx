@@ -60,9 +60,13 @@ export function CategoryFilter({
               role="group"
               aria-label="Kategorien für Details"
             >
-              <label className={styles.categoryFilterOption}>
+              <label
+                htmlFor="category-all"
+                className={styles.categoryFilterOption}
+              >
                 <input
                   type="checkbox"
+                  id="category-all"
                   checked={selectedCategoryIds === null}
                   onChange={() => onChange(null)}
                 />
@@ -72,9 +76,11 @@ export function CategoryFilter({
                 <label
                   key={category.id}
                   className={styles.categoryFilterOption}
+                  htmlFor={`category-${category.id}`}
                 >
                   <input
                     type="checkbox"
+                    id={`category-${category.id}`}
                     checked={
                       selectedCategoryIds?.includes(category.id) ?? false
                     }
