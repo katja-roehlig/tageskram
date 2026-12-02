@@ -1,12 +1,13 @@
 import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react";
 import { fromKey } from "../../utils/date";
+import { DayDetails } from "./DayDetails";
 import styles from "./WeekView.module.css";
 
 interface WeekViewProps {
   days: Array<{ key: string }>;
   detailDays: string[];
   setDetailDays: (keys: string[]) => void;
-  renderDetailsContent: (key: string) => React.ReactNode;
+  selectedCategoryIds: string[] | null;
   dayMood: (key: string) => any;
 }
 
@@ -14,7 +15,7 @@ export function WeekView({
   days,
   detailDays = [],
   setDetailDays,
-  renderDetailsContent,
+  selectedCategoryIds,
   dayMood,
 }: WeekViewProps) {
   return (
@@ -66,7 +67,10 @@ export function WeekView({
             <div
               className={`${styles.accordionContent} ${isAccordionOpen ? styles.contentOpen : ""}`}
             >
-              {renderDetailsContent(day.key)}
+              <DayDetails
+                dayKey={day.key}
+                selectedCategoryIds={selectedCategoryIds}
+              />
             </div>
           </div>
         );

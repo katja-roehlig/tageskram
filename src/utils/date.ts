@@ -47,3 +47,50 @@ export const monthDays = (key: string) => {
     return { key: keyOf(x), current: x.getMonth() === m, day: x.getDate() };
   });
 };
+
+export const getCalendarDays = (month: string, view: "week" | "month") => {
+  return view === "month"
+    ? (() => {
+        const list = monthDays(month);
+        const lastCurrent = list.reduce(
+          (last, d, i) => (d.current ? i : last),
+          -1,
+        );
+        if (lastCurrent < 0) return list;
+        return list.slice(0, lastCurrent + (6 - (lastCurrent % 7)) + 1);
+      })()
+    : daysOfWeek(month).map((key) => ({
+        key,
+        current: true,
+        day: fromKey(key).getDate(),
+      }));
+};
+
+export function getTimePeriodTitle(
+  days: { key: string }[],
+  month: string,
+  view: "week" | "month",
+) {
+  if (view === "month") {
+    return fromKey(month).toLocaleDateString("de-DE", {
+      month: "long",
+      year: "numeric",
+    });
+  }
+
+  const firstDayKey = days[0]?.key;
+  const lastDayKey = days[days.length - 1]?.key;
+
+  if (!firstDayKey || !lastDayKey) return "";
+
+  const startDate = fromKey(firstDayKey);
+  const endDate = fromKey(lastDayKey);
+
+  if (startDate.getMonth() === endDate.getMonth()) {
+    return `${startDate.getDate()}. – ${endDate.getDate()}. ${endDate.toLocaleDateString("de-DE", { month: "short", year: "numeric" })}`;
+  }
+
+  const startMonth = startDate.toLocaleDateString("de-DE", { month: "short" });
+  const endMonth = endDate.toLocaleDateString("de-DE", { month: "short" });
+  return `${startDate.getDate()}. ${startMonth} – ${endDate.getDate()}. ${endMonth} ${endDate.getFullYear()}`;
+}

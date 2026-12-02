@@ -1,0 +1,57 @@
+.detailInnerContent {
+  overflow: hidden;
+  width: 100%;
+}
+
+.detailMood {
+  display: inline-block;
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  margin: 1.4rem 0;
+  background: color-mix(in srgb, var(--local-mood-color) 16%, white);
+}
+
+.eventList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+
+.eventListItem {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1rem 1.4rem;
+  border-radius: 8px;
+  font-size: 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: color-mix(in srgb, var(--item-color) 16%, white);
+  color: var(--item-color);
+}
+
+.eventListCount {
+  font-weight: bold;
+}
+
+.eventListEmpty {
+  color: var(--text-p-50);
+  font-size: 1.4rem;
+}
+
+.dayNote {
+  margin-top: 1.8rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--border-dark);
+  color: var(--text-basic);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+:global([data-theme="dark"]) .detailMood {
+  border-color: color-mix(in srgb, var(--local-mood-color) 90%, #ffffff);
+  background-color: color-mix(in srgb, var(--local-mood-color) 28%, #ffffff22);
+}
